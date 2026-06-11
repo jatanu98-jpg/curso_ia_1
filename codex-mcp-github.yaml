@@ -1,0 +1,33 @@
+# Configuración MCP para conectar Codex con GitHub
+# Ajusta los valores de repo, branch y token según tu entorno.
+
+protocol: mcp
+version: 1.0
+
+sources:
+  - name: github-repo
+    type: github
+    repo: jatanu98-jpg/prueba
+    branch: main
+    auth:
+      token: "ENV:GITHUB_TOKEN"
+    paths:
+      - "**/*.md"
+      - "**/*.py"
+      - "**/*.js"
+      - "docs/**"
+
+# Opciones de indexación / sincronización
+index:
+  enabled: true
+  schedule: "@daily"
+  include:
+    - "docs/**"
+    - "**/*.md"
+    - "**/*.py"
+    - "**/*.js"
+
+# Metadata opcional para Codex
+metadata:
+  project: Curso-IA
+  description: "MCP para que Codex lea el contenido del repositorio GitHub"

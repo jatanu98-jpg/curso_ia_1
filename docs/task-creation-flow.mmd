@@ -1,0 +1,49 @@
+flowchart TD
+  A([Entrada a la app]) --> B[TaskDashboardScreen]
+  B --> C[TaskSummarySection]
+  B --> D[TaskListSection]
+  D --> E{El usuario pulsa Crear tarea}
+  E --> F[TaskFormPanel abierto]
+
+  F --> G[Completa titulo]
+  G --> H[Completa descripcion]
+  H --> I[Revisa Impacto, Confianza y Facilidad]
+  I --> J{Solicitar sugerencia ICE por IA}
+
+  J -->|No| K[ICE calculado manualmente]
+  J -->|Si| L[Boton Calcular ICE con IA en loading]
+  L --> M{Descripcion valida}
+  M -->|No| N[Mostrar error: escribe una descripcion]
+  N --> H
+  M -->|Si| O[aiService solicita sugerencia]
+
+  O --> P{Respuesta de IA valida}
+  P -->|No| Q[Mostrar error simple y mantener formulario]
+  Q --> I
+  P -->|Si| R[IceSuggestionPanel]
+
+  R --> S[Muestra Impacto sugerido]
+  R --> T[Muestra Confianza sugerida]
+  R --> U[Muestra Facilidad sugerida]
+  R --> V[Muestra razon breve de IA]
+  S --> W{Usuario revisa sugerencia}
+  T --> W
+  U --> W
+  V --> W
+
+  W -->|Aceptar sugerencia| X[Actualizar campos ICE]
+  W -->|Editar manualmente| Y[Usuario ajusta valores 1 a 10]
+  Y --> Z[Recalcular ICE automaticamente]
+  X --> AA[Mostrar PriorityChip]
+  Z --> AA
+  K --> AA
+
+  AA --> AB{Guardar tarea}
+  AB -->|Titulo vacio| AC[Mostrar error: el titulo es obligatorio]
+  AC --> G
+  AB -->|Valido| AD[Crear Task]
+  AD --> AE[TaskConfirmedState]
+  AE --> AF[Actualizar resumen]
+  AE --> AG[Insertar en lista ordenada por ICE]
+  AF --> AH([Flujo completado])
+  AG --> AH

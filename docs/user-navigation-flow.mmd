@@ -1,0 +1,42 @@
+flowchart TD
+  App[App] --> Shell[AppShell]
+  Shell --> Header[AppHeader]
+  Shell --> Main[/ Ruta principal: TaskDashboardScreen /]
+
+  Main --> Summary[TaskSummarySection]
+  Main --> List[TaskListSection]
+  Main --> Empty[TaskEmptyState]
+  Main --> Snackbar[FeedbackSnackbar]
+
+  List --> TaskCard[TaskCard]
+  TaskCard --> CompleteAction[Accion: completar o reabrir]
+  TaskCard --> EditAction[Accion: editar]
+  TaskCard --> DeleteAction[Accion: eliminar]
+
+  Main --> CreateAction[Accion primaria: crear tarea]
+  CreateAction --> TaskFormPanel[TaskFormPanel]
+  EditAction --> TaskFormPanel
+
+  TaskFormPanel --> TaskFields[TaskFieldsSection]
+  TaskFormPanel --> IceInputs[IceInputsSection]
+  TaskFormPanel --> AiAction[Accion: calcular ICE con IA]
+  TaskFormPanel --> SaveAction[Accion: guardar]
+  TaskFormPanel --> CancelAction[Accion: cancelar]
+
+  AiAction --> Loading[InlineLoadingState]
+  Loading --> IceSuggestion[IceSuggestionPanel]
+  Loading --> ApiError[InlineErrorAlert]
+
+  IceSuggestion --> AcceptSuggestion[Accion: aceptar sugerencia]
+  IceSuggestion --> ManualEdit[Accion: editar valores manualmente]
+  AcceptSuggestion --> IceInputs
+  ManualEdit --> IceInputs
+
+  SaveAction --> ValidationError[FormValidationError]
+  SaveAction --> Confirmed[TaskConfirmedState]
+  Confirmed --> Summary
+  Confirmed --> List
+
+  CancelAction --> Main
+  DeleteAction --> List
+  CompleteAction --> Summary
